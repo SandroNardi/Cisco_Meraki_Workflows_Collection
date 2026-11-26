@@ -1,0 +1,1231 @@
+{
+  "workflow": {
+    "unique_name": "definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6",
+    "name": "Meraki Firmware Upgrade Notification",
+    "title": "Meraki Firmware Upgrade Notification",
+    "type": "generic.workflow",
+    "base_type": "workflow",
+    "variables": [
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "[]",
+          "scope": "local",
+          "name": "Local - Filtered Recipients JSON",
+          "type": "datatype.string",
+          "description": "JSON string of filtered recipients and their upgrades",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBBCV05a8UYzy7Jps43VwUh9DME8",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.integer",
+        "properties": {
+          "value": 0,
+          "scope": "local",
+          "name": "Local - Emails Sent Count",
+          "type": "datatype.integer",
+          "description": "Number of emails sent",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBBI6A2MOMblIMZjZzoFndP1s1H1",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "output",
+          "name": "Output - Status Message",
+          "type": "datatype.string",
+          "description": "A brief status message (e.g., \"Success\", \"Failed\").",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "input",
+          "name": "Recipient Type",
+          "type": "datatype.string",
+          "description": "Recipient Type (Organization Admins, Network Admins, or Both)",
+          "is_required": true,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "output",
+          "name": "Output - Status Code",
+          "type": "datatype.string",
+          "description": "Indicates the HTTP or logical code (e.g., 200 for success, 400/500 for errors).",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "input",
+          "name": "Sender email",
+          "type": "datatype.string",
+          "description": "Sender email address should be valid for the mail server configured",
+          "is_required": true,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0305SA7DXAEQ21P5nlQyqYYxg1bHGXTH6bc",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "[]",
+          "scope": "local",
+          "name": "Local - Admins JSON",
+          "type": "datatype.string",
+          "description": "JSON string of organization admins",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBB7IA72D1TcNT87MruU1MecGiUd",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "output",
+          "name": "Output - Error Message",
+          "type": "datatype.string",
+          "description": "Technical details of the error in case of failure.",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "output",
+          "name": "Output - Execution Summary",
+          "type": "datatype.string",
+          "description": "Summary of the workflow execution",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "local",
+          "name": "Local - Resolved Org ID",
+          "type": "datatype.string",
+          "description": "Resolved Organization ID",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBAWH21WcBg3wjOZCd84Pt3oaVvq",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "input",
+          "name": "Organization Name or ID",
+          "type": "datatype.string",
+          "description": "The name or ID of the Meraki organization",
+          "is_required": true,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0305S2XZBACLM5s1cg12apxLSgnyEUY2H3l",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.integer",
+        "properties": {
+          "value": 0,
+          "scope": "local",
+          "name": "Local - Upgrades Found Count",
+          "type": "datatype.integer",
+          "description": "Number of upgrades found",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBBNKQ2zTMWUAHSP44nWisUqDbMD",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "",
+          "scope": "output",
+          "name": "Output - Result",
+          "type": "datatype.string",
+          "description": "Contain the final result or payload in case of success",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": "text"
+        },
+        "unique_name": "variable_workflow_0306BLOVFXEWQ74AFS992kM3E3HfjwtdZRt",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "variable_type_array_01JhSTW61I3ZU2IfL7dwQox83eFDzE1qUiA",
+        "properties": {
+          "value": [
+            "scheduled"
+          ],
+          "scope": "local",
+          "name": "Local - Status Filter",
+          "type": "datatype.array",
+          "description": "Filter for scheduled upgrades",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBBSRM4JaXuwh04tc84v47ls5d6g",
+        "object_type": "variable_workflow"
+      },
+      {
+        "schema_id": "datatype.string",
+        "properties": {
+          "value": "[]",
+          "scope": "local",
+          "name": "Local - Scheduled Upgrades JSON",
+          "type": "datatype.string",
+          "description": "JSON string of scheduled upgrades",
+          "is_required": false,
+          "display_on_wizard": false,
+          "is_invisible": false,
+          "variable_string_format": ""
+        },
+        "unique_name": "variable_workflow_0305S2XZBB1ZN377cWaQRdMnjSGqaVLacJ4",
+        "object_type": "variable_workflow"
+      }
+    ],
+    "properties": {
+      "atomic": {
+        "is_atomic": false
+      },
+      "automation_rules": {
+        "type": []
+      },
+      "delete_workflow_instance": false,
+      "description": "Automatically notifies your team about upcoming Cisco Meraki firmware upgrades. Instead of manually checking the dashboard, this workflow finds scheduled updates and emails a clean summary directly to your admins. To run this completely hands-off, simply assign your target after installation and attach a schedule rule for regular alerts.",
+      "display_name": "Meraki Firmware Upgrade Notification",
+      "runtime_user": {
+        "override_target_runtime_user": false,
+        "specify_on_workflow_start": false,
+        "target_default": true
+      },
+      "target": {
+        "target_type": "meraki.endpoint",
+        "specify_on_workflow_start": true
+      }
+    },
+    "object_type": "definition_workflow",
+    "actions": [
+      {
+        "unique_name": "definition_activity_0305S2XZBBZPX1SrhtqF24Mq25sQhyG1bb3",
+        "name": "Validate Recipient Type",
+        "title": "Validate Recipient Type",
+        "type": "logic.if_else",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "display_name": "Validate Recipient Type",
+          "skip_execution": false
+        },
+        "object_type": "definition_activity",
+        "blocks": [
+          {
+            "unique_name": "definition_activity_0305S2XZBC5PI36a75eMpJoylg6H3Mip9sm",
+            "name": "Valid Type",
+            "title": "Valid Type",
+            "type": "logic.condition_block",
+            "base_type": "activity",
+            "properties": {
+              "condition": {
+                "left_operand": {
+                  "left_operand": {
+                    "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                    "operator": "eq",
+                    "right_operand": "Organization Admins"
+                  },
+                  "operator": "or",
+                  "right_operand": {
+                    "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                    "operator": "eq",
+                    "right_operand": "Network Admins"
+                  }
+                },
+                "operator": "or",
+                "right_operand": {
+                  "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                  "operator": "eq",
+                  "right_operand": "Both"
+                }
+              },
+              "continue_on_failure": false,
+              "display_name": "Valid Type",
+              "skip_execution": false
+            },
+            "object_type": "definition_activity",
+            "actions": [
+              {
+                "unique_name": "definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy",
+                "name": "Meraki - Get Organization By Name or ID",
+                "title": "Meraki - Get Organization By Name or ID",
+                "type": "workflow.sub_workflow",
+                "base_type": "subworkflow",
+                "properties": {
+                  "atomic": {},
+                  "continue_on_failure": false,
+                  "description": "Utility workflow to retrieve organization details using either Organization Name or ID as input. Calls Meraki API to fetch all accessible organizations, then searches for the specified match.\n\n**Returns:** Organization ID, name, URL, API status, licensing model, cloud region, and management details.\n\n**Key Features:**\n- Search by Organization Name (exact match, case-sensitive)\n- Search by Organization ID (numeric format)\n- Comprehensive output variables\n- Optional error handling with 'Ignore Errors' parameter",
+                  "display_name": "Meraki - Get Organization By Name or ID",
+                  "input": {
+                    "variable_workflow_02M605GTHU5L72i8goD4nuYixYOvQEFV7rN": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBACLM5s1cg12apxLSgnyEUY2H3l$",
+                    "variable_workflow_02M605GTI1LUG737lDLyzxnE9jwENJNQ08W": false
+                  },
+                  "runtime_user": {
+                    "target_default": true
+                  },
+                  "skip_execution": false,
+                  "target": {
+                    "target_type": "meraki.endpoint",
+                    "use_workflow_target": true
+                  },
+                  "workflow_id": "definition_workflow_02M605GS81XN44qr4RBWrJ6Zazk7k0ArIYX",
+                  "workflow_name": "Meraki - Get Organization By Name or ID"
+                },
+                "object_type": "definition_activity"
+              },
+              {
+                "unique_name": "definition_activity_0305S2XZBCH7U0RUMUsVFicC7UN72RU8WYV",
+                "name": "Check Org Resolution",
+                "title": "Check Org Resolution",
+                "type": "logic.if_else",
+                "base_type": "activity",
+                "properties": {
+                  "continue_on_failure": false,
+                  "display_name": "Check Org Resolution",
+                  "skip_execution": false
+                },
+                "object_type": "definition_activity",
+                "blocks": [
+                  {
+                    "unique_name": "definition_activity_0305S2XZBCMY97OCj7mZNffycLmf7tBMCg2",
+                    "name": "Resolution Success",
+                    "title": "Resolution Success",
+                    "type": "logic.condition_block",
+                    "base_type": "activity",
+                    "properties": {
+                      "condition": {
+                        "left_operand": "$activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M605GTHEWOW4TGG1xjMEivKqrrMbc2hM3$",
+                        "operator": "eq",
+                        "right_operand": 200
+                      },
+                      "continue_on_failure": false,
+                      "display_name": "Resolution Success",
+                      "skip_execution": false
+                    },
+                    "object_type": "definition_activity",
+                    "actions": [
+                      {
+                        "unique_name": "definition_activity_0305S2XZBCSL40mInZLcOoZ4cATKRXvtBTl",
+                        "name": "Store Org ID",
+                        "title": "Store Org ID",
+                        "type": "core.set_multiple_variables",
+                        "base_type": "activity",
+                        "properties": {
+                          "continue_on_failure": false,
+                          "display_name": "Store Org ID",
+                          "skip_execution": false,
+                          "variables_to_update": [
+                            {
+                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBAWH21WcBg3wjOZCd84Pt3oaVvq$",
+                              "variable_value_new": "$activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M605GTJITQP1fcLQlR8CLYAHoMomGWZvE$"
+                            }
+                          ]
+                        },
+                        "object_type": "definition_activity"
+                      },
+                      {
+                        "unique_name": "definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj",
+                        "name": "Get Scheduled Upgrades",
+                        "title": "Get Scheduled Upgrades",
+                        "type": "workflow.atomic_workflow",
+                        "base_type": "subworkflow",
+                        "properties": {
+                          "continue_on_failure": true,
+                          "description": "Get firmware upgrade information for an organization",
+                          "display_name": "Get Scheduled Upgrades",
+                          "input": {
+                            "variable_workflow_02B1C2D3E4F5G6H7I8J9K0L1M2N3O4P5Q": 1000,
+                            "variable_workflow_02C1D2E3F4G5H6I7J8K9L0M1N2O3P4Q5R": "",
+                            "variable_workflow_02D1E2F3G4H5I6J7K8L9M0N1O2P3Q4R5S": "",
+                            "variable_workflow_02E1F2G3H4I5J6K7L8M9N0O1P2Q3R4S5T": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBSRM4JaXuwh04tc84v47ls5d6g$",
+                            "variable_workflow_02F1G2H3I4J5K6L7M8N9O0P1Q2R3S4T5U": [],
+                            "variable_workflow_02M04ZTCW93JS0VJ3Thqahqunl6JOv88ZYY": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBAWH21WcBg3wjOZCd84Pt3oaVvq$"
+                          },
+                          "runtime_user": {
+                            "target_default": true
+                          },
+                          "skip_execution": false,
+                          "target": {
+                            "target_type": "meraki.endpoint",
+                            "use_workflow_target": true
+                          },
+                          "workflow_id": "definition_workflow_02M04ZTCW90GO0r6nCyqRvvKJiFuvcwu7dn",
+                          "workflow_name": "Meraki - Get Organization Firmware Upgrades"
+                        },
+                        "object_type": "definition_activity"
+                      },
+                      {
+                        "unique_name": "definition_activity_0305S2XZBD3JX3VArYmijXe9PsYFGHQvx3E",
+                        "name": "Check Upgrades Success",
+                        "title": "Check Upgrades Success",
+                        "type": "logic.if_else",
+                        "base_type": "activity",
+                        "properties": {
+                          "continue_on_failure": false,
+                          "display_name": "Check Upgrades Success",
+                          "skip_execution": false
+                        },
+                        "object_type": "definition_activity",
+                        "blocks": [
+                          {
+                            "unique_name": "definition_activity_0305S2XZBD9855qA5qG2Jk9XUfmzg2jRw0E",
+                            "name": "Upgrades Success",
+                            "title": "Upgrades Success",
+                            "type": "logic.condition_block",
+                            "base_type": "activity",
+                            "properties": {
+                              "condition": {
+                                "left_operand": "$activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW953C7Q8M90Hzuls6I678Pkmjh2$",
+                                "operator": "eq",
+                                "right_operand": 200
+                              },
+                              "continue_on_failure": false,
+                              "display_name": "Upgrades Success",
+                              "skip_execution": false
+                            },
+                            "object_type": "definition_activity",
+                            "actions": [
+                              {
+                                "unique_name": "definition_activity_0305S2XZBDEYK5FAtP7j3K3qczYqNWGHEd4",
+                                "name": "Store Upgrades",
+                                "title": "Store Upgrades",
+                                "type": "core.set_multiple_variables",
+                                "base_type": "activity",
+                                "properties": {
+                                  "continue_on_failure": false,
+                                  "display_name": "Store Upgrades",
+                                  "skip_execution": false,
+                                  "variables_to_update": [
+                                    {
+                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBB1ZN377cWaQRdMnjSGqaVLacJ4$",
+                                      "variable_value_new": "$activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW96MW2lTW5rsipDZGjjgaZG0I19$"
+                                    }
+                                  ]
+                                },
+                                "object_type": "definition_activity"
+                              },
+                              {
+                                "unique_name": "definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO",
+                                "name": "Get Organization Admins",
+                                "title": "Get Organization Admins",
+                                "type": "workflow.atomic_workflow",
+                                "base_type": "subworkflow",
+                                "properties": {
+                                  "continue_on_failure": true,
+                                  "description": "List the dashboard administrators in this organization",
+                                  "display_name": "Get Organization Admins",
+                                  "input": {
+                                    "variable_workflow_02OARCID71O7K0vH9Rmaxw18nabRuf3hKi2": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBAWH21WcBg3wjOZCd84Pt3oaVvq$",
+                                    "variable_workflow_02P699CMNR3X41bOIkd2XA6Wkj4FzfkwMEy": "[]"
+                                  },
+                                  "runtime_user": {
+                                    "target_default": true
+                                  },
+                                  "skip_execution": false,
+                                  "target": {
+                                    "target_type": "meraki.endpoint",
+                                    "use_workflow_target": true
+                                  },
+                                  "workflow_id": "definition_workflow_02OARCID71E6G7dts7OEcdFt7dCb4fzGlnW",
+                                  "workflow_name": "Meraki - Get Organization Admins"
+                                },
+                                "object_type": "definition_activity"
+                              },
+                              {
+                                "unique_name": "definition_activity_0305S2XZBDQ3I4cihDkZm9ETsrqZ7qKYcRN",
+                                "name": "Check Admins Success",
+                                "title": "Check Admins Success",
+                                "type": "logic.if_else",
+                                "base_type": "activity",
+                                "properties": {
+                                  "continue_on_failure": false,
+                                  "display_name": "Check Admins Success",
+                                  "skip_execution": false
+                                },
+                                "object_type": "definition_activity",
+                                "blocks": [
+                                  {
+                                    "unique_name": "definition_activity_0305S2XZBDVK567LjG1FITGKUKSVSNSYtOv",
+                                    "name": "Admins Success",
+                                    "title": "Admins Success",
+                                    "type": "logic.condition_block",
+                                    "base_type": "activity",
+                                    "properties": {
+                                      "condition": {
+                                        "left_operand": "$activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71QIW0Zr8t2phsXcw7GTb7U5OGT$",
+                                        "operator": "eq",
+                                        "right_operand": 200
+                                      },
+                                      "continue_on_failure": false,
+                                      "display_name": "Admins Success",
+                                      "skip_execution": false
+                                    },
+                                    "object_type": "definition_activity",
+                                    "actions": [
+                                      {
+                                        "unique_name": "definition_activity_0305S2XZBE1910xOmcJpTLS0mGBuMAuw6jN",
+                                        "name": "Store Admins",
+                                        "title": "Store Admins",
+                                        "type": "core.set_multiple_variables",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "continue_on_failure": false,
+                                          "display_name": "Store Admins",
+                                          "skip_execution": false,
+                                          "variables_to_update": [
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBB7IA72D1TcNT87MruU1MecGiUd$",
+                                              "variable_value_new": "$activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71SU80NzHeL2nVHrHQU2JHkMs5J$"
+                                            }
+                                          ]
+                                        },
+                                        "object_type": "definition_activity"
+                                      },
+                                      {
+                                        "unique_name": "definition_activity_0305S2XZBE6QN0egGoQnJ7cqaDQdORCau20",
+                                        "name": "Filter and Normalize Recipients",
+                                        "title": "Filter and Normalize Recipients",
+                                        "type": "python3.script",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "action_timeout": 180,
+                                          "continue_on_failure": false,
+                                          "display_name": "Filter and Normalize Recipients",
+                                          "script": "import sys\nimport json\n\nadmins = json.loads(sys.argv[1])\nupgrades = json.loads(sys.argv[2])\nrecipient_type = sys.argv[3]\n\nrecipients = []\nupgrades_found = len(upgrades)\n\nfor admin in admins:\n    email = admin.get('email')\n    admin_org_access = admin.get('orgAccess')\n    admin_networks = admin.get('networks', [])\n\n    relevant_upgrades = []\n    is_org_admin = admin_org_access == 'full'\n    is_net_admin = len(admin_networks) \u003e 0\n\n    if recipient_type == 'Organization Admins' and not is_org_admin:\n        continue\n    if recipient_type == 'Network Admins' and not is_net_admin:\n        continue\n    if recipient_type == 'Both' and not (is_org_admin or is_net_admin):\n        continue\n\n    if is_org_admin:\n        relevant_upgrades = upgrades\n    else:\n        admin_net_ids = [n.get('id') for n in admin_networks]\n        relevant_upgrades = [u for u in upgrades if u.get(\n            'network', {}).get('id') in admin_net_ids]\n\n    recipients.append({\n        'email': email,\n        'upgrades': relevant_upgrades\n    })\n\nresult = json.dumps(recipients)\ncount = upgrades_found\n",
+                                          "script_arguments": [
+                                            "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBB7IA72D1TcNT87MruU1MecGiUd$",
+                                            "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBB1ZN377cWaQRdMnjSGqaVLacJ4$",
+                                            "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$"
+                                          ],
+                                          "script_queries": [
+                                            {
+                                              "script_query": "result",
+                                              "script_query_name": "recipients_json",
+                                              "script_query_type": "string"
+                                            },
+                                            {
+                                              "script_query": "count",
+                                              "script_query_name": "upgrades_count",
+                                              "script_query_type": "integer"
+                                            }
+                                          ],
+                                          "skip_execution": false
+                                        },
+                                        "object_type": "definition_activity"
+                                      },
+                                      {
+                                        "unique_name": "definition_activity_0305S2XZBEC4J2eBUcRxvbzHSgEUUFTqJpE",
+                                        "name": "Store Filtered Data",
+                                        "title": "Store Filtered Data",
+                                        "type": "core.set_multiple_variables",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "continue_on_failure": false,
+                                          "display_name": "Store Filtered Data",
+                                          "skip_execution": false,
+                                          "variables_to_update": [
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBCV05a8UYzy7Jps43VwUh9DME8$",
+                                              "variable_value_new": "$activity.definition_activity_0305S2XZBE6QN0egGoQnJ7cqaDQdORCau20.output.script_queries.recipients_json$"
+                                            },
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBNKQ2zTMWUAHSP44nWisUqDbMD$",
+                                              "variable_value_new": "$activity.definition_activity_0305S2XZBE6QN0egGoQnJ7cqaDQdORCau20.output.script_queries.upgrades_count$"
+                                            }
+                                          ]
+                                        },
+                                        "object_type": "definition_activity"
+                                      },
+                                      {
+                                        "unique_name": "definition_activity_0305S2XZBEHIZ3OQ21lOes7pwFRAVpVpIpw",
+                                        "name": "Check Matching Admins",
+                                        "title": "Check Matching Admins",
+                                        "type": "logic.if_else",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "continue_on_failure": false,
+                                          "display_name": "Check Matching Admins",
+                                          "skip_execution": false
+                                        },
+                                        "object_type": "definition_activity",
+                                        "blocks": [
+                                          {
+                                            "unique_name": "definition_activity_0305S2XZBEN4S3uwU7WQzujx6JPHibw2Ydv",
+                                            "name": "Admins Found",
+                                            "title": "Admins Found",
+                                            "type": "logic.condition_block",
+                                            "base_type": "activity",
+                                            "properties": {
+                                              "condition": {
+                                                "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBCV05a8UYzy7Jps43VwUh9DME8$",
+                                                "operator": "ne",
+                                                "right_operand": "[]"
+                                              },
+                                              "continue_on_failure": false,
+                                              "display_name": "Admins Found",
+                                              "skip_execution": false
+                                            },
+                                            "object_type": "definition_activity",
+                                            "actions": [
+                                              {
+                                                "unique_name": "definition_activity_0305S2XZBET1X7TVv16AbJXxQyEED7Gssr0",
+                                                "name": "Convert Recipients to Table",
+                                                "title": "Convert Recipients to Table",
+                                                "type": "corejava.read_table_from_json",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "action_timeout": 180,
+                                                  "continue_on_failure": false,
+                                                  "display_name": "Convert Recipients to Table",
+                                                  "input_json": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBCV05a8UYzy7Jps43VwUh9DME8$",
+                                                  "jsonpath_query": "$",
+                                                  "persist_output": false,
+                                                  "populate_columns": false,
+                                                  "skip_execution": false,
+                                                  "table_columns": [
+                                                    {
+                                                      "column_name": "email",
+                                                      "column_type": "string"
+                                                    },
+                                                    {
+                                                      "column_name": "upgrades",
+                                                      "column_type": "string"
+                                                    }
+                                                  ]
+                                                },
+                                                "object_type": "definition_activity"
+                                              },
+                                              {
+                                                "unique_name": "definition_activity_0305S2XZBEZA41yRpoC5vIGtRsCvfHQ6UAJ",
+                                                "name": "For Each Recipient",
+                                                "title": "For Each Recipient",
+                                                "type": "logic.for_each",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "continue_on_failure": false,
+                                                  "display_name": "For Each Recipient",
+                                                  "skip_execution": false,
+                                                  "source_array": "$activity.definition_activity_0305S2XZBET1X7TVv16AbJXxQyEED7Gssr0.output.read_table_from_json$"
+                                                },
+                                                "object_type": "definition_activity",
+                                                "actions": [
+                                                  {
+                                                    "unique_name": "definition_activity_0305S2XZBF5VL235AG0U1poP577CjUgxOv3",
+                                                    "name": "Format Email Body",
+                                                    "title": "Format Email Body",
+                                                    "type": "python3.script",
+                                                    "base_type": "activity",
+                                                    "properties": {
+                                                      "action_timeout": 180,
+                                                      "continue_on_failure": false,
+                                                      "display_name": "Format Email Body",
+                                                      "script": "\"\"\"Build an HTML email body and subject for scheduled Meraki firmware upgrades.\"\"\"\nimport sys\nimport json\nfrom html import escape\nfrom datetime import datetime\n\nupgrades = json.loads(sys.argv[1])\n\nTD = \"padding:8px 12px;border-bottom:1px solid #e5e7eb;\"\nTH = \"padding:8px 12px;text-align:left;background:#0b6fa4;color:#ffffff;\"\n\n\ndef fmt_time(value):\n    \"\"\"Format an ISO 8601 UTC timestamp as 'DD Mon YYYY HH:MM UTC'.\"\"\"\n    try:\n        parsed = datetime.strptime(value[:19], \"%Y-%m-%dT%H:%M:%S\")\n        return parsed.strftime(\"%d %b %Y %H:%M\") + \" UTC\"\n    except (TypeError, ValueError):\n        return value or \"Unknown Time\"\n\n\ndef fmt_products(value):\n    \"\"\"Join product types into a readable string.\"\"\"\n    if isinstance(value, list):\n        value = \", \".join(str(v) for v in value)\n    return value or \"Unknown Product\"\n\n\ndef cell(text):\n    \"\"\"Return one escaped HTML table cell.\"\"\"\n    return \"\u003ctd style='\" + TD + \"'\u003e\" + escape(str(text)) + \"\u003c/td\u003e\"\n\n\nupgrades = sorted(upgrades, key=lambda u: str(u.get(\"time\") or \"\"))\ncount = len(upgrades)\n\nif count == 0:\n    subject = \"Meraki Firmware Upgrades: none scheduled\"\nelse:\n    subject = \"Meraki Firmware Upgrades: \" + str(count) + \" scheduled\"\n\nbody = \"\u003cdiv style='font-family:Arial,sans-serif;font-size:14px;color:#1f2937;'\u003e\"\nbody += \"\u003ch2 style='color:#0b6fa4;margin:0 0 12px 0;'\u003eScheduled Meraki Firmware Upgrades\u003c/h2\u003e\"\nbody += \"\u003cp\u003eDear Administrator,\u003c/p\u003e\"\n\nif count == 0:\n    body += \"\u003cp\u003eNo firmware upgrades are currently scheduled for your managed networks.\u003c/p\u003e\"\nelse:\n    body += \"\u003cp\u003eThe following firmware upgrades are scheduled for your managed networks:\u003c/p\u003e\"\n    body += \"\u003ctable style='border-collapse:collapse;width:100%;max-width:700px;'\u003e\"\n    body += \"\u003ctr\u003e\"\n    for title in (\"Network\", \"Product\", \"Target Version\", \"Scheduled Time\"):\n        body += \"\u003cth style='\" + TH + \"'\u003e\" + title + \"\u003c/th\u003e\"\n    body += \"\u003c/tr\u003e\"\n    for u in upgrades:\n        network = u.get(\"network\") or {}\n        version = u.get(\"toVersion\") or {}\n        body += \"\u003ctr\u003e\"\n        body += cell(network.get(\"name\") or \"Unknown Network\")\n        body += cell(fmt_products(u.get(\"productTypes\")))\n        body += cell(version.get(\"shortName\") or \"Unknown Version\")\n        body += cell(fmt_time(u.get(\"time\")))\n        body += \"\u003c/tr\u003e\"\n    body += \"\u003c/table\u003e\"\n\nbody += \"\u003cp style='margin-top:16px;'\u003eRegards,\u003cbr\u003eNetwork Operations Team\u003c/p\u003e\"\nbody += \"\u003c/div\u003e\"\nresult = body",
+                                                      "script_arguments": [
+                                                        "$activity.definition_activity_0305S2XZBEZA41yRpoC5vIGtRsCvfHQ6UAJ.input.source_array[@].upgrades$"
+                                                      ],
+                                                      "script_queries": [
+                                                        {
+                                                          "script_query": "result",
+                                                          "script_query_name": "email_body",
+                                                          "script_query_type": "string"
+                                                        },
+                                                        {
+                                                          "script_query": "subject",
+                                                          "script_query_name": "email_subject",
+                                                          "script_query_type": "string"
+                                                        }
+                                                      ],
+                                                      "skip_execution": false
+                                                    },
+                                                    "object_type": "definition_activity"
+                                                  },
+                                                  {
+                                                    "unique_name": "definition_activity_0305S3RPESWS95JTDJ0wbw95RnUoN4o6Mcs",
+                                                    "name": "Send Email",
+                                                    "title": "Send Email",
+                                                    "type": "email.smtp_send_email",
+                                                    "base_type": "activity",
+                                                    "properties": {
+                                                      "action_timeout": 180,
+                                                      "body": "$activity.definition_activity_0305S2XZBF5VL235AG0U1poP577CjUgxOv3.output.script_queries.email_body$",
+                                                      "continue_if_one_address_valid": false,
+                                                      "continue_on_failure": false,
+                                                      "description": "Sends an email",
+                                                      "display_name": "Send Email",
+                                                      "from": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305SA7DXAEQ21P5nlQyqYYxg1bHGXTH6bc$",
+                                                      "html": true,
+                                                      "runtime_user": {
+                                                        "target_default": true
+                                                      },
+                                                      "skip_execution": false,
+                                                      "subject": "$activity.definition_activity_0305S2XZBF5VL235AG0U1poP577CjUgxOv3.output.script_queries.email_subject$",
+                                                      "target": {
+                                                        "override_workflow_target": true,
+                                                        "target_id": "definition_target_0306GB1B45UJ2716EW68iiPR2OWd8JsJbwA"
+                                                      },
+                                                      "to": "$activity.definition_activity_0305S2XZBEZA41yRpoC5vIGtRsCvfHQ6UAJ.input.source_array[@].email$"
+                                                    },
+                                                    "object_type": "definition_activity"
+                                                  },
+                                                  {
+                                                    "unique_name": "definition_activity_0305S2XZBFHQU3kzaLcbY4yKf7m3Jsix9Ed",
+                                                    "name": "Increment Sent Count",
+                                                    "title": "Increment Sent Count",
+                                                    "type": "core.set_multiple_variables",
+                                                    "base_type": "activity",
+                                                    "properties": {
+                                                      "continue_on_failure": false,
+                                                      "display_name": "Increment Sent Count",
+                                                      "skip_execution": false,
+                                                      "variables_to_update": [
+                                                        {
+                                                          "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBI6A2MOMblIMZjZzoFndP1s1H1$",
+                                                          "variable_value_new": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBI6A2MOMblIMZjZzoFndP1s1H1$ + 1"
+                                                        }
+                                                      ]
+                                                    },
+                                                    "object_type": "definition_activity"
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "unique_name": "definition_activity_0305S2XZBFNMW7GNaBq7ypZiKwdjsKsAU0G",
+                                                "name": "Generate Summary",
+                                                "title": "Generate Summary",
+                                                "type": "core.set_multiple_variables",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "continue_on_failure": false,
+                                                  "display_name": "Generate Summary",
+                                                  "skip_execution": false,
+                                                  "variables_to_update": [
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                                                      "variable_value_new": "Workflow completed. Emails sent: $workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBI6A2MOMblIMZjZzoFndP1s1H1$. Scheduled upgrades found: $workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBNKQ2zTMWUAHSP44nWisUqDbMD$."
+                                                    },
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                                                      "variable_value_new": "Success"
+                                                    },
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLOVFXEWQ74AFS992kM3E3HfjwtdZRt$",
+                                                      "variable_value_new": "Workflow completed. Emails sent: $workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBI6A2MOMblIMZjZzoFndP1s1H1$. Scheduled upgrades found: $workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBNKQ2zTMWUAHSP44nWisUqDbMD$."
+                                                    }
+                                                  ]
+                                                },
+                                                "object_type": "definition_activity"
+                                              },
+                                              {
+                                                "unique_name": "definition_activity_0306BZU16J4F86Jz3ryuLZLS1tmytyMJHM8",
+                                                "name": "Completed",
+                                                "title": "Completed",
+                                                "type": "logic.completed",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "completion_type": "succeeded",
+                                                  "continue_on_failure": false,
+                                                  "description": "Completed action",
+                                                  "display_name": "Completed",
+                                                  "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLOVFXEWQ74AFS992kM3E3HfjwtdZRt$",
+                                                  "skip_execution": false
+                                                },
+                                                "object_type": "definition_activity"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "unique_name": "definition_activity_0305S2XZBFTCM333IOykuYo7ei5ZfRaNISq",
+                                            "name": "No Matching Admins",
+                                            "title": "No Matching Admins",
+                                            "type": "logic.condition_block",
+                                            "base_type": "activity",
+                                            "properties": {
+                                              "condition": {
+                                                "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.local.variable_workflow_0305S2XZBBCV05a8UYzy7Jps43VwUh9DME8$",
+                                                "operator": "eq",
+                                                "right_operand": "[]"
+                                              },
+                                              "continue_on_failure": false,
+                                              "display_name": "No Matching Admins",
+                                              "skip_execution": false
+                                            },
+                                            "object_type": "definition_activity",
+                                            "actions": [
+                                              {
+                                                "unique_name": "definition_activity_0305S2XZBFZ6W5D00AHmOOJyu8lTv0SOj3L",
+                                                "name": "Set No Admins Error",
+                                                "title": "Set No Admins Error",
+                                                "type": "core.set_multiple_variables",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "continue_on_failure": false,
+                                                  "display_name": "Set No Admins Error",
+                                                  "skip_execution": false,
+                                                  "variables_to_update": [
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                                                      "variable_value_new": "Failed: No matching administrators found for the selected recipient type."
+                                                    },
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT$",
+                                                      "variable_value_new": "404"
+                                                    },
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                                                      "variable_value_new": "No Match"
+                                                    },
+                                                    {
+                                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                                      "variable_value_new": "Failed: No matching administrators found"
+                                                    }
+                                                  ]
+                                                },
+                                                "object_type": "definition_activity"
+                                              },
+                                              {
+                                                "unique_name": "definition_activity_0306C00WMZ9QO5JEDK0FjjVqa0jzeIPiaP3",
+                                                "name": "Completed",
+                                                "title": "Completed",
+                                                "type": "logic.completed",
+                                                "base_type": "activity",
+                                                "properties": {
+                                                  "completion_type": "failed-completed",
+                                                  "continue_on_failure": false,
+                                                  "description": "Completed action",
+                                                  "display_name": "Completed",
+                                                  "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                                  "skip_execution": false
+                                                },
+                                                "object_type": "definition_activity"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "unique_name": "definition_activity_0305S2XZBG57X6uWr57o2ZAcU4xVmgCbA9Y",
+                                    "name": "Admins Lookup Failure",
+                                    "title": "Admins Lookup Failure",
+                                    "type": "logic.condition_block",
+                                    "base_type": "activity",
+                                    "properties": {
+                                      "condition": {
+                                        "left_operand": "$activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71QIW0Zr8t2phsXcw7GTb7U5OGT$",
+                                        "operator": "ne",
+                                        "right_operand": 200
+                                      },
+                                      "continue_on_failure": false,
+                                      "display_name": "Admins Lookup Failure",
+                                      "skip_execution": false
+                                    },
+                                    "object_type": "definition_activity",
+                                    "actions": [
+                                      {
+                                        "unique_name": "definition_activity_0305S2XZBGAUU5QoVvg66YUusZDqtixIm7h",
+                                        "name": "Set Admins Error",
+                                        "title": "Set Admins Error",
+                                        "type": "core.set_multiple_variables",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "continue_on_failure": false,
+                                          "display_name": "Set Admins Error",
+                                          "skip_execution": false,
+                                          "variables_to_update": [
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                                              "variable_value_new": "Failed to retrieve organization administrators. Status: $activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71QIW0Zr8t2phsXcw7GTb7U5OGT$"
+                                            },
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT$",
+                                              "variable_value_new": "$activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71QIW0Zr8t2phsXcw7GTb7U5OGT$"
+                                            },
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                                              "variable_value_new": "Failed to retrieve admins"
+                                            },
+                                            {
+                                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                              "variable_value_new": "$activity.definition_activity_0305S2XZBDKBQ6x8tfW4NicEDn5Z6rtBpWO.output.variable_workflow_02OARCID71RAO2cCS1ubvot3Hjccut7erN0$"
+                                            }
+                                          ]
+                                        },
+                                        "object_type": "definition_activity"
+                                      },
+                                      {
+                                        "unique_name": "definition_activity_0306C0YVDACUO1sP595WK6kuxzaip0UihtI",
+                                        "name": "Completed",
+                                        "title": "Completed",
+                                        "type": "logic.completed",
+                                        "base_type": "activity",
+                                        "properties": {
+                                          "completion_type": "failed-completed",
+                                          "continue_on_failure": false,
+                                          "description": "Completed action",
+                                          "display_name": "Completed",
+                                          "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                          "skip_execution": false
+                                        },
+                                        "object_type": "definition_activity"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "unique_name": "definition_activity_0305S2XZBGGPG0LGWiAsuPEtjKNIRMZbhWG",
+                            "name": "Upgrades Lookup Failure",
+                            "title": "Upgrades Lookup Failure",
+                            "type": "logic.condition_block",
+                            "base_type": "activity",
+                            "properties": {
+                              "condition": {
+                                "left_operand": "$activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW953C7Q8M90Hzuls6I678Pkmjh2$",
+                                "operator": "ne",
+                                "right_operand": 200
+                              },
+                              "continue_on_failure": false,
+                              "display_name": "Upgrades Lookup Failure",
+                              "skip_execution": false
+                            },
+                            "object_type": "definition_activity",
+                            "actions": [
+                              {
+                                "unique_name": "definition_activity_0305S2XZBGMGV5RP2GZc6nHMHb8H05rQCW9",
+                                "name": "Set Upgrades Error",
+                                "title": "Set Upgrades Error",
+                                "type": "core.set_multiple_variables",
+                                "base_type": "activity",
+                                "properties": {
+                                  "continue_on_failure": false,
+                                  "display_name": "Set Upgrades Error",
+                                  "skip_execution": false,
+                                  "variables_to_update": [
+                                    {
+                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                                      "variable_value_new": "Failed to retrieve scheduled firmware upgrades. Status: $activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW953C7Q8M90Hzuls6I678Pkmjh2$"
+                                    },
+                                    {
+                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT$",
+                                      "variable_value_new": "$activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW953C7Q8M90Hzuls6I678Pkmjh2$"
+                                    },
+                                    {
+                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                                      "variable_value_new": "Failed to retrieve upgrades"
+                                    },
+                                    {
+                                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                      "variable_value_new": "$activity.definition_activity_0305S2XZBCY4L5Q3nNaq9qgN10S35xvn3Wj.output.variable_workflow_02M04ZTCW95V46sF6uKqAU2TMVJFEPc0txV$"
+                                    }
+                                  ]
+                                },
+                                "object_type": "definition_activity"
+                              },
+                              {
+                                "unique_name": "definition_activity_0306C10S1G8F47AXA1cBQC06fqRF4brhkJk",
+                                "name": "Completed",
+                                "title": "Completed",
+                                "type": "logic.completed",
+                                "base_type": "activity",
+                                "properties": {
+                                  "completion_type": "failed-completed",
+                                  "continue_on_failure": false,
+                                  "description": "Completed action",
+                                  "display_name": "Completed",
+                                  "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                                  "skip_execution": false
+                                },
+                                "object_type": "definition_activity"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "unique_name": "definition_activity_0305S2XZBGS773ZfFcRUt5wSSoio0sT46vP",
+                    "name": "Resolution Failure",
+                    "title": "Resolution Failure",
+                    "type": "logic.condition_block",
+                    "base_type": "activity",
+                    "properties": {
+                      "condition": {
+                        "left_operand": "$activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M605GTHEWOW4TGG1xjMEivKqrrMbc2hM3$",
+                        "operator": "ne",
+                        "right_operand": 200
+                      },
+                      "continue_on_failure": false,
+                      "display_name": "Resolution Failure",
+                      "skip_execution": false
+                    },
+                    "object_type": "definition_activity",
+                    "actions": [
+                      {
+                        "unique_name": "definition_activity_0305S2XZBGXTT1RuVZKR2BWummKPEmwc68b",
+                        "name": "Set Resolution Error",
+                        "title": "Set Resolution Error",
+                        "type": "core.set_multiple_variables",
+                        "base_type": "activity",
+                        "properties": {
+                          "continue_on_failure": false,
+                          "display_name": "Set Resolution Error",
+                          "skip_execution": false,
+                          "variables_to_update": [
+                            {
+                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                              "variable_value_new": "Failed to resolve organization. Status: $activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M605GTIWHFI3iui9r08gEQgBmIFLqet5B$"
+                            },
+                            {
+                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT$",
+                              "variable_value_new": "$activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M605GTHEWOW4TGG1xjMEivKqrrMbc2hM3$"
+                            },
+                            {
+                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                              "variable_value_new": "Failed to resolve organization"
+                            },
+                            {
+                              "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                              "variable_value_new": "$activity.definition_activity_0305S6LNPG4S63G7No4cyyc4EXzrQVKIPAy.output.variable_workflow_02M626PI3Q2OV0mssfVdKVoL7b05VXvEYFK$"
+                            }
+                          ]
+                        },
+                        "object_type": "definition_activity"
+                      },
+                      {
+                        "unique_name": "definition_activity_0306C12QBBBB11D5P4e7xTWvQ0EuFj02dA9",
+                        "name": "Completed",
+                        "title": "Completed",
+                        "type": "logic.completed",
+                        "base_type": "activity",
+                        "properties": {
+                          "completion_type": "failed-completed",
+                          "continue_on_failure": false,
+                          "description": "Completed action",
+                          "display_name": "Completed",
+                          "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                          "skip_execution": false
+                        },
+                        "object_type": "definition_activity"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "unique_name": "definition_activity_0305S2XZBH4805D3fNkG5F3pkSr8JwL4SOT",
+            "name": "Invalid Type",
+            "title": "Invalid Type",
+            "type": "logic.condition_block",
+            "base_type": "activity",
+            "properties": {
+              "condition": {
+                "left_operand": {
+                  "left_operand": {
+                    "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                    "operator": "ne",
+                    "right_operand": "Organization Admins"
+                  },
+                  "operator": "and",
+                  "right_operand": {
+                    "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                    "operator": "ne",
+                    "right_operand": "Network Admins"
+                  }
+                },
+                "operator": "and",
+                "right_operand": {
+                  "left_operand": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.input.variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo$",
+                  "operator": "ne",
+                  "right_operand": "Both"
+                }
+              },
+              "continue_on_failure": false,
+              "display_name": "Invalid Type",
+              "skip_execution": false
+            },
+            "object_type": "definition_activity",
+            "actions": [
+              {
+                "unique_name": "definition_activity_0305S2XZBH9Z33MmCgKGwz4Cb4gRSnpqgSP",
+                "name": "Set Invalid Type Error",
+                "title": "Set Invalid Type Error",
+                "type": "core.set_multiple_variables",
+                "base_type": "activity",
+                "properties": {
+                  "continue_on_failure": false,
+                  "display_name": "Set Invalid Type Error",
+                  "skip_execution": false,
+                  "variables_to_update": [
+                    {
+                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V$",
+                      "variable_value_new": "Error: Invalid Recipient Type. Allowed values are 'Organization Admins', 'Network Admins', or 'Both'."
+                    },
+                    {
+                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT$",
+                      "variable_value_new": "400"
+                    },
+                    {
+                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty$",
+                      "variable_value_new": "Failed"
+                    },
+                    {
+                      "variable_to_update": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                      "variable_value_new": "Error: Invalid Recipient Type"
+                    }
+                  ]
+                },
+                "object_type": "definition_activity"
+              },
+              {
+                "unique_name": "definition_activity_0306C14QKU7NY5yihkd9YD0JaxSYiAyPYjP",
+                "name": "Completed",
+                "title": "Completed",
+                "type": "logic.completed",
+                "base_type": "activity",
+                "properties": {
+                  "completion_type": "failed-completed",
+                  "continue_on_failure": false,
+                  "description": "Completed action",
+                  "display_name": "Completed",
+                  "result_message": "$workflow.definition_workflow_0305S2XZB9FKD6UeVlXJTPQ8wFb3oYoEtA6.output.variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i$",
+                  "skip_execution": false
+                },
+                "object_type": "definition_activity"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "categories": [
+      "category_02OESG1QPET994Zmag4gqp8exMHMIb8Lghk",
+      "category_02M5I40Y7XSOX59ZtwCZnsrkS73sAGa3w1t"
+    ],
+    "metadata": {
+      "ui_metadata": {
+        "variable_order": {
+          "export": {
+            "inputs": [
+              "variable_workflow_0305S2XZBACLM5s1cg12apxLSgnyEUY2H3l",
+              "variable_workflow_0305S2XZBAKW854GgPyphY1ecRChiDxiAQo",
+              "variable_workflow_0305SA7DXAEQ21P5nlQyqYYxg1bHGXTH6bc"
+            ],
+            "outputs": [
+              "variable_workflow_0305S2XZBAQZZ765KPxtIeOSdtWYzHxMB7V",
+              "variable_workflow_0306BLOVFXEWQ74AFS992kM3E3HfjwtdZRt",
+              "variable_workflow_0306BLU2SCPK62QViPPrvyLOWGGGQIeNLxT",
+              "variable_workflow_0306BM0D2TD300hmPure1PeJ62lrPBMFgty",
+              "variable_workflow_0306BM5I43IGV3bNbYHcMIzI1OJxrSrPC8i"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "definition_target_0306GB1B45UJ2716EW68iiPR2OWd8JsJbwA": {
+      "unique_name": "definition_target_0306GB1B45UJ2716EW68iiPR2OWd8JsJbwA",
+      "name": "SMTP Placeholder",
+      "title": "SMTP Placeholder",
+      "type": "email.smtp_endpoint",
+      "base_type": "target",
+      "object_type": "definition_target",
+      "properties": {
+        "description": "Place holder for publishing ",
+        "display_name": "SMTP Placeholder",
+        "no_runtime_user": true,
+        "port": 465,
+        "protocol": "SMTP",
+        "server": "smtp.domain.com"
+      }
+    }
+  },
+  "atomic_workflows": [
+    "definition_workflow_02M04ZTCW90GO0r6nCyqRvvKJiFuvcwu7dn",
+    "definition_workflow_02OARCID71E6G7dts7OEcdFt7dCb4fzGlnW"
+  ],
+  "dependent_workflows": [
+    "definition_workflow_02M605GS81XN44qr4RBWrJ6Zazk7k0ArIYX",
+    "definition_workflow_02M04ZTCW90GO0r6nCyqRvvKJiFuvcwu7dn",
+    "definition_workflow_02OARCID71E6G7dts7OEcdFt7dCb4fzGlnW"
+  ]
+}
